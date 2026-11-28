@@ -1,0 +1,20 @@
+--- a/smali/p2a.smali
++++ b/smali/p2a.smali
+@@ -44,6 +44,17 @@
+ .method public final a()Z
+     .locals 18
+ 
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x21
++
++    if-ge v0, v1, :cond_notif_ctrl_33
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :cond_notif_ctrl_33
+     .line 1
+     move-object/from16 v0, p0
+ 

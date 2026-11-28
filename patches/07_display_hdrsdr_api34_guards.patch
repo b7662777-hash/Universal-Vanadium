@@ -1,0 +1,107 @@
+--- a/smali_classes2/uv/repair/DisplayCompat.smali
++++ b/smali_classes2/uv/repair/DisplayCompat.smali
+@@ -0,0 +1,53 @@
++.class public final Luv/repair/DisplayCompat;
++.super Ljava/lang/Object;
++.source "uv-repair"
++
++
++# Runtime repair for API-34 display APIs removed by R8 guard folding at
++# minSdk 34. On Android 10-13 these methods do not exist and an unguarded call
++# throws NoSuchMethodError (observed: FATAL EXCEPTION in wlb.f ->
++# DisplayAndroidManager.a during Activity.attachBaseContext).
++
++.method public static available(Landroid/view/Display;)Z
++    .locals 2
++
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x22
++
++    if-lt v0, v1, :old
++
++    invoke-virtual {p0}, Landroid/view/Display;->isHdrSdrRatioAvailable()Z
++
++    move-result v0
++
++    return v0
++
++    :old
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
++
++.method public static ratio(Landroid/view/Display;)F
++    .locals 2
++
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x22
++
++    if-lt v0, v1, :old
++
++    invoke-virtual {p0}, Landroid/view/Display;->getHdrSdrRatio()F
++
++    move-result v0
++
++    return v0
++
++    :old
++    # 1.0f == SDR: identical to what Display reports when no HDR headroom exists
++    const/high16 v0, 0x3f800000
++
++    return v0
++.end method
+--- a/smali_classes2/wlb.smali
++++ b/smali_classes2/wlb.smali
+@@ -2046,7 +2046,7 @@
+ 
+     .line 426
+     .line 427
+-    invoke-virtual {v3}, Landroid/view/Display;->isHdrSdrRatioAvailable()Z
++    invoke-static {v3}, Luv/repair/DisplayCompat;->available(Landroid/view/Display;)Z
+ 
+     .line 428
+     .line 429
+@@ -2079,7 +2079,7 @@
+     move-result-object v14
+ 
+     .line 442
+-    invoke-virtual {v3}, Landroid/view/Display;->getHdrSdrRatio()F
++    invoke-static {v3}, Luv/repair/DisplayCompat;->ratio(Landroid/view/Display;)F
+ 
+     .line 443
+     .line 444
+--- a/smali_classes2/ulb.smali
++++ b/smali_classes2/ulb.smali
+@@ -47,7 +47,7 @@
+ 
+     .line 16
+     .line 17
+-    invoke-virtual {v1}, Landroid/view/Display;->isHdrSdrRatioAvailable()Z
++    invoke-static {v1}, Luv/repair/DisplayCompat;->available(Landroid/view/Display;)Z
+ 
+     .line 18
+     .line 19
+@@ -78,7 +78,7 @@
+     move-result-object v17
+ 
+     .line 30
+-    invoke-virtual {v1}, Landroid/view/Display;->getHdrSdrRatio()F
++    invoke-static {v1}, Luv/repair/DisplayCompat;->ratio(Landroid/view/Display;)F
+ 
+     .line 31
+     .line 32
+--- a/smali_classes2/org/chromium/ui/display/DisplayAndroidManager.smali
++++ b/smali_classes2/org/chromium/ui/display/DisplayAndroidManager.smali
+@@ -1180,7 +1180,7 @@
+     .line 91
+     .line 92
+     .line 93
+-    invoke-virtual {p1}, Landroid/view/Display;->isHdrSdrRatioAvailable()Z
++    invoke-static {p1}, Luv/repair/DisplayCompat;->available(Landroid/view/Display;)Z
+ 
+     .line 94
+     .line 95

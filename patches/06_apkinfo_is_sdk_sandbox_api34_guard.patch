@@ -1,0 +1,51 @@
+--- a/smali/org/chromium/base/ApkInfo.smali
++++ b/smali/org/chromium/base/ApkInfo.smali
+@@ -128,12 +128,14 @@
+ 
+     .line 40
+     .line 41
+-    invoke-static {}, Landroid/os/Process;->isSdkSandbox()Z
++    # repair R1: Process.isSdkSandbox() is API 34; R8 folded the guard
++    # away at minSdk 34 -> NoSuchMethodError on Android 10-13.
++    # A normal Chrome install is never an SDK sandbox process.
++    const/4 v4, 0x0
+ 
+     .line 42
+     .line 43
+     .line 44
+-    move-result v4
+ 
+     .line 45
+     if-eqz v4, :cond_1
+--- a/smali_classes2/org/chromium/content/browser/BrowserStartupControllerImpl.smali
++++ b/smali_classes2/org/chromium/content/browser/BrowserStartupControllerImpl.smali
+@@ -145,12 +145,11 @@
+ 
+     .line 32
+     .line 33
+-    invoke-static {}, Landroid/os/Process;->isSdkSandbox()Z
++    const/4 v1, 0x0
+ 
+     .line 34
+     .line 35
+     .line 36
+-    move-result v1
+ 
+     .line 37
+     if-nez v1, :cond_0
+--- a/smali_classes2/org/chromium/net/ProxyChangeListener.smali
++++ b/smali_classes2/org/chromium/net/ProxyChangeListener.smali
+@@ -356,12 +356,11 @@
+ 
+     .line 21
+     .line 22
+-    invoke-static {}, Landroid/os/Process;->isSdkSandbox()Z
++    const/4 v3, 0x0
+ 
+     .line 23
+     .line 24
+     .line 25
+-    move-result v3
+ 
+     .line 26
+     if-nez v3, :cond_0

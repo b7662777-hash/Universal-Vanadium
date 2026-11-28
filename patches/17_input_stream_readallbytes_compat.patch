@@ -1,0 +1,52 @@
+--- a/smali/qrh.smali
++++ b/smali/qrh.smali
+@@ -182,7 +182,7 @@
+ 
+     .line 28
+     :try_start_4
+-    invoke-virtual {p0}, Ljava/io/InputStream;->readAllBytes()[B
++    invoke-static {p0}, Luv/repair/StreamCompat;->readAllBytes(Ljava/io/InputStream;)[B
+ 
+     .line 29
+     .line 30
+--- a/smali_classes2/uv/repair/StreamCompat.smali
++++ b/smali_classes2/uv/repair/StreamCompat.smali
+@@ -0,0 +1,38 @@
++.class public final Luv/repair/StreamCompat;
++.super Ljava/lang/Object;
++.source "uv-repair"
++
++
++.method public static readAllBytes(Ljava/io/InputStream;)[B
++    .locals 4
++
++    new-instance v0, Ljava/io/ByteArrayOutputStream;
++
++    invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
++
++    const/16 v1, 0x2000
++
++    new-array v1, v1, [B
++
++    :loop
++    invoke-virtual {p0, v1}, Ljava/io/InputStream;->read([B)I
++
++    move-result v2
++
++    const/4 v3, -0x1
++
++    if-eq v2, v3, :done
++
++    const/4 v3, 0x0
++
++    invoke-virtual {v0, v1, v3, v2}, Ljava/io/ByteArrayOutputStream;->write([BII)V
++
++    goto :loop
++
++    :done
++    invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
++
++    move-result-object v0
++
++    return-object v0
++.end method

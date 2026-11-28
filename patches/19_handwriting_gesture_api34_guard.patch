@@ -1,0 +1,169 @@
+--- a/smali_classes2/zc3.smali
++++ b/smali_classes2/zc3.smali
+@@ -3390,7 +3390,7 @@
+ 
+     .line 798
+     .line 799
+-    invoke-virtual {v0}, Landroid/view/MotionEvent;->getEventTimeNanos()J
++    invoke-static {v0}, Luv/repair/ApiGuard;->m116(Landroid/view/MotionEvent;)J
+ 
+     .line 800
+     .line 801
+@@ -3433,7 +3433,7 @@
+     const/4 v1, 0x0
+ 
+     .line 819
+-    invoke-virtual {v0}, Landroid/view/MotionEvent;->getEventTimeNanos()J
++    invoke-static {v0}, Luv/repair/ApiGuard;->m116(Landroid/view/MotionEvent;)J
+ 
+     .line 820
+     .line 821
+@@ -5538,64 +5538,7 @@
+ 
+     .line 798
+     .line 799
+-    const-class v4, Landroid/view/inputmethod/SelectGesture;
+-
+-    .line 800
+-    .line 801
+-    const-class v5, Landroid/view/inputmethod/InsertGesture;
+-
+-    .line 802
+-    .line 803
+-    const-class v6, Landroid/view/inputmethod/DeleteGesture;
+-
+-    .line 804
+-    .line 805
+-    const-class v7, Landroid/view/inputmethod/RemoveSpaceGesture;
+-
+-    .line 806
+-    .line 807
+-    const-class v8, Landroid/view/inputmethod/JoinOrSplitGesture;
+-
+-    .line 808
+-    .line 809
+-    const-class v9, Landroid/view/inputmethod/SelectRangeGesture;
+-
+-    .line 810
+-    .line 811
+-    const-class v10, Landroid/view/inputmethod/DeleteRangeGesture;
+-
+-    .line 812
+-    .line 813
+-    filled-new-array/range {v4 .. v10}, [Ljava/lang/Class;
+-
+-    .line 814
+-    .line 815
+-    .line 816
+-    move-result-object v0
+-
+-    .line 817
+-    invoke-static {v0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+-
+-    .line 818
+-    .line 819
+-    .line 820
+-    move-result-object v0
+-
+-    .line 821
+-    invoke-virtual {v1, v0}, Landroid/view/inputmethod/EditorInfo;->setSupportedHandwritingGestures(Ljava/util/List;)V
+-
+-    .line 822
+-    .line 823
+-    .line 824
+-    invoke-static {v4, v6, v9, v10}, Ljava/util/Set;->of(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Set;
+-
+-    .line 825
+-    .line 826
+-    .line 827
+-    move-result-object v0
+-
+-    .line 828
+-    invoke-virtual {v1, v0}, Landroid/view/inputmethod/EditorInfo;->setSupportedHandwritingGesturePreviews(Ljava/util/Set;)V
++    invoke-static {v1}, Luv/repair/HandwritingCompat;->configureEditorInfo(Landroid/view/inputmethod/EditorInfo;)V
+ 
+     .line 829
+     .line 830
+@@ -6951,7 +6894,7 @@
+ 
+     .line 94
+     .line 95
+-    invoke-virtual {v6}, Landroid/view/MotionEvent;->getEventTimeNanos()J
++    invoke-static {v6}, Luv/repair/ApiGuard;->m116(Landroid/view/MotionEvent;)J
+ 
+     .line 96
+     .line 97
+@@ -7178,7 +7121,7 @@
+ 
+     .line 90
+     .line 91
+-    invoke-virtual {v14}, Landroid/view/MotionEvent;->getEventTimeNanos()J
++    invoke-static {v14}, Luv/repair/ApiGuard;->m116(Landroid/view/MotionEvent;)J
+ 
+     .line 92
+     .line 93
+--- a/smali_classes2/uv/repair/HandwritingCompat.smali
++++ b/smali_classes2/uv/repair/HandwritingCompat.smali
+@@ -0,0 +1,19 @@
++.class public final Luv/repair/HandwritingCompat;
++.super Ljava/lang/Object;
++.source "uv-repair"
++
++
++.method public static configureEditorInfo(Landroid/view/inputmethod/EditorInfo;)V
++    .locals 2
++
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x22
++
++    if-lt v0, v1, :skip
++
++    invoke-static {p0}, Luv/repair/HandwritingV34;->configureEditorInfo(Landroid/view/inputmethod/EditorInfo;)V
++
++    :skip
++    return-void
++.end method
+--- a/smali_classes2/uv/repair/HandwritingV34.smali
++++ b/smali_classes2/uv/repair/HandwritingV34.smali
+@@ -0,0 +1,40 @@
++.class public final Luv/repair/HandwritingV34;
++.super Ljava/lang/Object;
++.source "uv-repair"
++
++
++.method public static configureEditorInfo(Landroid/view/inputmethod/EditorInfo;)V
++    .locals 7
++
++    const-class v0, Landroid/view/inputmethod/SelectGesture;
++
++    const-class v1, Landroid/view/inputmethod/InsertGesture;
++
++    const-class v2, Landroid/view/inputmethod/DeleteGesture;
++
++    const-class v3, Landroid/view/inputmethod/RemoveSpaceGesture;
++
++    const-class v4, Landroid/view/inputmethod/JoinOrSplitGesture;
++
++    const-class v5, Landroid/view/inputmethod/SelectRangeGesture;
++
++    const-class v6, Landroid/view/inputmethod/DeleteRangeGesture;
++
++    filled-new-array/range {v0 .. v6}, [Ljava/lang/Class;
++
++    move-result-object v1
++
++    invoke-static {v1}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
++
++    move-result-object v1
++
++    invoke-virtual {p0, v1}, Landroid/view/inputmethod/EditorInfo;->setSupportedHandwritingGestures(Ljava/util/List;)V
++
++    invoke-static {v0, v2, v5, v6}, Ljava/util/Set;->of(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Set;
++
++    move-result-object v0
++
++    invoke-virtual {p0, v0}, Landroid/view/inputmethod/EditorInfo;->setSupportedHandwritingGesturePreviews(Ljava/util/Set;)V
++
++    return-void
++.end method

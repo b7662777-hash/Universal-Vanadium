@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you reference this project, cite it using the metadata below."
+title: "Universal Vanadium"
+abstract: >-
+  An independent Android compatibility port of GrapheneOS Vanadium
+  158.0.8127.92.0 for ARM64 devices. The port repacks the official prebuilt
+  Vanadium APK and repairs Android API compatibility in its Java/DEX layer while
+  preserving the upstream native Chromium engine. It is not an official
+  GrapheneOS release and is not affiliated with or endorsed by GrapheneOS.
+type: software
+authors:
+  - name: "Universal Vanadium contributors"
+keywords:
+  - android
+  - chromium
+  - vanadium
+  - grapheneos
+  - apk
+  - dex
+  - compatibility
+license: GPL-2.0-only
+version: "158.0.8127.92.0"
+date-released: "2026-11-27"
+identifiers:
+  - type: other
+    value: "1ff7e61ca93551bb4b1c6853d12974234716cba1dd2189a2412c8ed85d4f7781"
+    description: "SHA-256 of the ARM64 browser APK built on 2026-11-27 (not yet published as a release asset)"
+references:
+  - type: software
+    title: "GrapheneOS Vanadium"
+    authors:
+      - name: "GrapheneOS"
+    repository: "https://github.com/GrapheneOS/Vanadium"
+    license: GPL-2.0-only
+    version: "158.0.8127.92.0"
+  - type: software
+    title: "Chromium"
+    authors:
+      - name: "The Chromium Authors"
+    repository: "https://chromium.googlesource.com/chromium/src"
+    license: BSD-3-Clause

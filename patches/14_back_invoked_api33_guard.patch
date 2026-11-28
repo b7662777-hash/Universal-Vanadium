@@ -1,0 +1,54 @@
+--- a/smali/n03.smali
++++ b/smali/n03.smali
+@@ -14,7 +14,7 @@
+ 
+ # virtual methods
+ .method public final c(Li98;Lz88;)V
+-    .locals 1
++    .locals 2
+ 
+     .line 1
+     iget-object p1, p0, Ln03;->r:Lvfa;
+@@ -31,9 +31,15 @@
+     .line 7
+     if-ne p2, v0, :cond_0
+ 
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x22
++
++    if-lt v0, v1, :cond_0
++
+     .line 8
+     .line 9
+-    invoke-virtual {p0}, Landroid/app/Activity;->getOnBackInvokedDispatcher()Landroid/window/OnBackInvokedDispatcher;
++    invoke-static {p0}, Luv/repair/ApiGuard;->m1(Landroid/app/Activity;)Landroid/window/OnBackInvokedDispatcher;
+ 
+     .line 10
+     .line 11
+--- a/smali/vfa.smali
++++ b/smali/vfa.smali
+@@ -262,6 +262,14 @@
+ .method public final e(Landroid/window/OnBackInvokedDispatcher;)V
+     .locals 4
+ 
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x22
++
++    if-lt v0, v1, :skip_back_anim
++
++    if-eqz p1, :skip_back_anim
++
+     .line 1
+     invoke-virtual {p0}, Lvfa;->c()Lsfa;
+ 
+@@ -326,5 +334,6 @@
+     .line 32
+     .line 33
+     .line 34
+-    return-void
+-.end method
++    :skip_back_anim
++    return-void
++.end method

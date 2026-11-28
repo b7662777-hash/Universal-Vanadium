@@ -1,0 +1,20 @@
+--- a/smali/xo3.smali
++++ b/smali/xo3.smali
+@@ -10,6 +10,17 @@
+ .method public final a()Ljava/lang/reflect/Member;
+     .locals 2
+ 
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x1f
++
++    if-ge v0, v1, :cond_sdk31
++
++    const/4 v0, 0x0
++
++    return-object v0
++
++    :cond_sdk31
+     .line 1
+     sget-object p0, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
+ 

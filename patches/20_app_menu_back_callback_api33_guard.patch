@@ -1,0 +1,327 @@
+--- a/smali_classes2/fq6.smali
++++ b/smali_classes2/fq6.smali
+@@ -3,13 +3,14 @@
+ .source "chromium-VanadiumBrowser.apk-stable-812709204"
+ 
+ # interfaces
+-.implements Landroid/window/OnBackInvokedCallback;
+ 
+ 
+ # instance fields
+ .field public synthetic a:Lsq6;
+ 
+ .field public synthetic b:Ljava/lang/Runnable;
++
++.field public c:Ljava/lang/Object;
+ 
+ 
+ # virtual methods
+--- a/smali_classes2/hq6.smali
++++ b/smali_classes2/hq6.smali
+@@ -1,97 +1,32 @@
+ .class public final Lhq6;
+ .super Ljava/lang/Object;
+-.source "chromium-VanadiumBrowser.apk-stable-812709204"
++.source "chromium-VanadiumBrowser.apk-stable-812709208"
+ 
+ # interfaces
+ .implements Landroid/view/View$OnAttachStateChangeListener;
+ 
+ 
+ # instance fields
+-.field public r:Landroid/window/OnBackInvokedDispatcher;
++.field public r:Ljava/lang/Object;
+ 
+ .field public synthetic s:Lfq6;
+ 
+ 
+ # virtual methods
+ .method public final onViewAttachedToWindow(Landroid/view/View;)V
+-    .locals 2
++    .locals 0
+ 
+-    .line 1
+-    iget-object v0, p0, Lhq6;->r:Landroid/window/OnBackInvokedDispatcher;
++    invoke-static {p1, p0}, Luv/repair/BackCallbackCompat;->onAttached(Landroid/view/View;Lhq6;)V
+ 
+-    .line 2
+-    .line 3
+-    if-nez v0, :cond_0
+-
+-    .line 4
+-    .line 5
+-    invoke-virtual {p1}, Landroid/view/View;->findOnBackInvokedDispatcher()Landroid/window/OnBackInvokedDispatcher;
+-
+-    .line 6
+-    .line 7
+-    .line 8
+-    move-result-object p1
+-
+-    .line 9
+-    if-eqz p1, :cond_0
+-
+-    .line 10
+-    .line 11
+-    const v0, 0xf4240
+-
+-    .line 12
+-    .line 13
+-    .line 14
+-    iget-object v1, p0, Lhq6;->s:Lfq6;
+-
+-    .line 15
+-    .line 16
+-    invoke-interface {p1, v0, v1}, Landroid/window/OnBackInvokedDispatcher;->registerOnBackInvokedCallback(ILandroid/window/OnBackInvokedCallback;)V
+-
+-    .line 17
+-    .line 18
+-    .line 19
+-    iput-object p1, p0, Lhq6;->r:Landroid/window/OnBackInvokedDispatcher;
+-
+-    .line 20
+-    .line 21
+-    :cond_0
+     return-void
+ .end method
+ 
+ .method public final onViewDetachedFromWindow(Landroid/view/View;)V
+-    .locals 2
++    .locals 0
+ 
+-    .line 1
+-    iget-object v0, p0, Lhq6;->r:Landroid/window/OnBackInvokedDispatcher;
++    invoke-static {p0}, Luv/repair/BackCallbackCompat;->onDetached(Lhq6;)V
+ 
+-    .line 2
+-    .line 3
+-    if-eqz v0, :cond_0
+-
+-    .line 4
+-    .line 5
+-    iget-object v1, p0, Lhq6;->s:Lfq6;
+-
+-    .line 6
+-    .line 7
+-    invoke-interface {v0, v1}, Landroid/window/OnBackInvokedDispatcher;->unregisterOnBackInvokedCallback(Landroid/window/OnBackInvokedCallback;)V
+-
+-    .line 8
+-    .line 9
+-    .line 10
+-    const/4 v0, 0x0
+-
+-    .line 11
+-    iput-object v0, p0, Lhq6;->r:Landroid/window/OnBackInvokedDispatcher;
+-
+-    .line 12
+-    .line 13
+-    :cond_0
+     invoke-virtual {p1, p0}, Landroid/view/View;->removeOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V
+ 
+-    .line 14
+-    .line 15
+-    .line 16
+     return-void
+ .end method
+--- a/smali_classes2/sq6.smali
++++ b/smali_classes2/sq6.smali
+@@ -653,42 +653,8 @@
+     .line 28
+     if-eqz p2, :cond_0
+ 
+-    .line 29
+-    .line 30
+-    iget-object p2, p0, Lhq6;->r:Landroid/window/OnBackInvokedDispatcher;
+-
+-    .line 31
+-    .line 32
+-    if-nez p2, :cond_0
+-
+-    .line 33
+-    .line 34
+-    invoke-virtual {p1}, Landroid/view/View;->findOnBackInvokedDispatcher()Landroid/window/OnBackInvokedDispatcher;
+-
+-    .line 35
+-    .line 36
+-    .line 37
+-    move-result-object p1
+-
+-    .line 38
+-    if-eqz p1, :cond_0
+-
+-    .line 39
+-    .line 40
+-    const p2, 0xf4240
+-
+-    .line 41
+-    .line 42
+-    .line 43
+-    invoke-interface {p1, p2, v0}, Landroid/window/OnBackInvokedDispatcher;->registerOnBackInvokedCallback(ILandroid/window/OnBackInvokedCallback;)V
+-
+-    .line 44
+-    .line 45
+-    .line 46
+-    iput-object p1, p0, Lhq6;->r:Landroid/window/OnBackInvokedDispatcher;
+-
+-    .line 47
+-    .line 48
++    invoke-static {p1, p0}, Luv/repair/BackCallbackCompat;->onAttached(Landroid/view/View;Lhq6;)V
++
+     :cond_0
+     return-void
+ .end method
+--- a/smali_classes2/uv/repair/BackCallbackCompat.smali
++++ b/smali_classes2/uv/repair/BackCallbackCompat.smali
+@@ -0,0 +1,35 @@
++.class public final Luv/repair/BackCallbackCompat;
++.super Ljava/lang/Object;
++.source "uv-repair"
++
++
++.method public static onAttached(Landroid/view/View;Lhq6;)V
++    .locals 2
++
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x21
++
++    if-lt v0, v1, :skip
++
++    invoke-static {p0, p1}, Luv/repair/BackCallbackV33;->onAttached(Landroid/view/View;Lhq6;)V
++
++    :skip
++    return-void
++.end method
++
++
++.method public static onDetached(Lhq6;)V
++    .locals 2
++
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x21
++
++    if-lt v0, v1, :skip
++
++    invoke-static {p0}, Luv/repair/BackCallbackV33;->onDetached(Lhq6;)V
++
++    :skip
++    return-void
++.end method
+--- a/smali_classes2/uv/repair/BackCallbackV33.smali
++++ b/smali_classes2/uv/repair/BackCallbackV33.smali
+@@ -0,0 +1,81 @@
++.class public final Luv/repair/BackCallbackV33;
++.super Ljava/lang/Object;
++.source "uv-repair"
++
++
++.method public static onAttached(Landroid/view/View;Lhq6;)V
++    .locals 3
++
++    if-eqz p0, :skip
++
++    if-eqz p1, :skip
++
++    iget-object v0, p1, Lhq6;->r:Ljava/lang/Object;
++
++    if-nez v0, :skip
++
++    invoke-virtual {p0}, Landroid/view/View;->findOnBackInvokedDispatcher()Landroid/window/OnBackInvokedDispatcher;
++
++    move-result-object v0
++
++    if-eqz v0, :skip
++
++    iget-object v1, p1, Lhq6;->s:Lfq6;
++
++    if-eqz v1, :skip
++
++    iget-object v2, v1, Lfq6;->c:Ljava/lang/Object;
++
++    if-nez v2, :have
++
++    new-instance v2, Luv/repair/BackCallbackProxy;
++
++    invoke-direct {v2, v1}, Luv/repair/BackCallbackProxy;-><init>(Lfq6;)V
++
++    iput-object v2, v1, Lfq6;->c:Ljava/lang/Object;
++
++    :have
++    check-cast v2, Landroid/window/OnBackInvokedCallback;
++
++    const v1, 0xf4240
++
++    invoke-interface {v0, v1, v2}, Landroid/window/OnBackInvokedDispatcher;->registerOnBackInvokedCallback(ILandroid/window/OnBackInvokedCallback;)V
++
++    iput-object v0, p1, Lhq6;->r:Ljava/lang/Object;
++
++    :skip
++    return-void
++.end method
++
++
++.method public static onDetached(Lhq6;)V
++    .locals 2
++
++    if-eqz p0, :skip
++
++    iget-object v0, p0, Lhq6;->r:Ljava/lang/Object;
++
++    if-eqz v0, :skip
++
++    iget-object v1, p0, Lhq6;->s:Lfq6;
++
++    if-eqz v1, :clear
++
++    iget-object v1, v1, Lfq6;->c:Ljava/lang/Object;
++
++    if-eqz v1, :clear
++
++    check-cast v0, Landroid/window/OnBackInvokedDispatcher;
++
++    check-cast v1, Landroid/window/OnBackInvokedCallback;
++
++    invoke-interface {v0, v1}, Landroid/window/OnBackInvokedDispatcher;->unregisterOnBackInvokedCallback(Landroid/window/OnBackInvokedCallback;)V
++
++    :clear
++    const/4 v0, 0x0
++
++    iput-object v0, p0, Lhq6;->r:Ljava/lang/Object;
++
++    :skip
++    return-void
++.end method
+--- a/smali_classes2/uv/repair/BackCallbackProxy.smali
++++ b/smali_classes2/uv/repair/BackCallbackProxy.smali
+@@ -0,0 +1,31 @@
++.class public final Luv/repair/BackCallbackProxy;
++.super Ljava/lang/Object;
++.source "uv-repair"
++
++# interfaces
++.implements Landroid/window/OnBackInvokedCallback;
++
++
++.field public final a:Lfq6;
++
++
++.method public constructor <init>(Lfq6;)V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Luv/repair/BackCallbackProxy;->a:Lfq6;
++
++    return-void
++.end method
++
++
++.method public final onBackInvoked()V
++    .locals 1
++
++    iget-object v0, p0, Luv/repair/BackCallbackProxy;->a:Lfq6;
++
++    invoke-virtual {v0}, Lfq6;->onBackInvoked()V
++
++    return-void
++.end method

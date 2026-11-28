@@ -1,0 +1,53 @@
+--- a/smali/foa.smali
++++ b/smali/foa.smali
+@@ -375,7 +375,7 @@
+ 
+     .line 13
+     .line 14
+-    invoke-virtual {p0}, Ljava/lang/String;->isBlank()Z
++    invoke-static {p0}, Luv/repair/ApiCompat;->isBlank(Ljava/lang/String;)Z
+ 
+     .line 15
+     .line 16
+@@ -416,7 +416,7 @@
+ 
+     .line 32
+     .line 33
+-    invoke-virtual {v2}, Ljava/lang/String;->isBlank()Z
++    invoke-static {v2}, Luv/repair/ApiCompat;->isBlank(Ljava/lang/String;)Z
+ 
+     .line 34
+     .line 35
+--- a/smali/hy4.smali
++++ b/smali/hy4.smali
+@@ -135,7 +135,7 @@
+     move-result-object v3
+ 
+     .line 56
+-    invoke-virtual {v3}, Ljava/lang/String;->strip()Ljava/lang/String;
++    invoke-static {v3}, Luv/repair/ApiCompat;->strip(Ljava/lang/String;)Ljava/lang/String;
+ 
+     .line 57
+     .line 58
+--- a/smali/vz5.smali
++++ b/smali/vz5.smali
+@@ -1455,7 +1455,7 @@
+ 
+     .line 96
+     .line 97
+-    invoke-virtual {v2}, Ljava/lang/String;->isBlank()Z
++    invoke-static {v2}, Luv/repair/ApiCompat;->isBlank(Ljava/lang/String;)Z
+ 
+     .line 98
+     .line 99
+--- a/smali/wz5.smali
++++ b/smali/wz5.smali
+@@ -120,7 +120,7 @@
+ 
+     .line 50
+     .line 51
+-    invoke-virtual {p7}, Ljava/lang/String;->isBlank()Z
++    invoke-static {p7}, Luv/repair/ApiCompat;->isBlank(Ljava/lang/String;)Z
+ 
+     .line 52
+     .line 53

@@ -1,0 +1,57 @@
+--- a/smali/oih.smali
++++ b/smali/oih.smali
+@@ -1292,6 +1292,12 @@
+     .line 19
+     if-eqz v2, :cond_5
+ 
++    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v4, 0x1e
++
++    if-lt v2, v4, :cond_5
++
+     .line 20
+     .line 21
+     sget-object v2, Laih;->b:Laih;
+@@ -1359,7 +1365,7 @@
+     .line 52
+     .line 53
+     .line 54
+-    invoke-virtual {v0, v4}, Landroid/app/Activity;->registerComponentCallbacks(Landroid/content/ComponentCallbacks;)V
++    invoke-static {v0, v4}, Luv/repair/ApiGuard;->m4(Landroid/app/Activity;Landroid/content/ComponentCallbacks;)V
+ 
+     .line 55
+     .line 56
+@@ -1779,6 +1785,17 @@
+ .method public static o(Landroid/view/View;Z)V
+     .locals 2
+ 
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x1e
++
++    if-ge v0, v1, :uv_o_api30
++
++    const/16 v1, 0x10
++
++    goto :cond_1
++
++    :uv_o_api30
+     .line 1
+     invoke-virtual {p0}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;
+ 
+@@ -1921,7 +1938,13 @@
+ .end method
+ 
+ .method public static q(Landroid/view/View;Z)V
+-    .locals 1
++    .locals 2
++
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x1e
++
++    if-lt v0, v1, :cond_1
+ 
+     .line 1
+     invoke-virtual {p0}, Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController;

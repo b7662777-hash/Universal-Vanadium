@@ -1,0 +1,45 @@
+name: verify-checksums
+
+# Read-only integrity check for tracked files.
+#
+# This workflow downloads nothing, builds nothing, signs nothing and publishes
+# nothing. It only re-computes SHA-256 digests of the files listed in
+# checksums/SHA256SUMS.txt and fails if any tracked file has changed without the
+# manifest being updated.
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checksums:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify SHA-256 manifest
+        run: |
+          set -euo pipefail
+          # Paths in the manifest are relative to the repository root.
+          if ! sha256sum --check --strict checksums/SHA256SUMS.txt; then
+            echo "::error::checksums/SHA256SUMS.txt does not match the tracked files."
+            echo "Update the manifest when a tracked file changes intentionally."
+            exit 1
+          fi
+          echo "All tracked files match the manifest."
+
+      - name: Check patch count
+        run: |
+          set -euo pipefail
+          count=$(ls -1 patches/*.patch | wc -l)
+          echo "patch files: ${count}"
+          if [ "${count}" -ne 22 ]; then
+            echo "::error::Expected 22 patch files, found ${count}."
+            exit 1
+          fi

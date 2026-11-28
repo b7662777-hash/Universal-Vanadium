@@ -1,0 +1,61 @@
+--- a/smali/uue.smali
++++ b/smali/uue.smali
+@@ -292,6 +292,12 @@
+     .line 60
+     .line 61
+     .line 62
++    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v2, 0x22
++
++    if-lt v1, v2, :uv_td_old
++
+     new-instance p0, Landroid/app/ActivityManager$TaskDescription$Builder;
+ 
+     .line 63
+@@ -340,6 +346,7 @@
+     .line 85
+     .line 86
+     .line 87
++    :uv_td_old
+     :cond_2
+     return-void
+ .end method
+--- a/smali/org/chromium/chrome/browser/settings/SettingsActivity.smali
++++ b/smali/org/chromium/chrome/browser/settings/SettingsActivity.smali
+@@ -2325,6 +2325,12 @@
+     move-result v0
+ 
+     .line 626
++    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v4, 0x21
++
++    if-lt v3, v4, :cond_10
++
+     new-instance v3, Landroid/app/ActivityManager$TaskDescription$Builder;
+ 
+     .line 627
+--- a/smali/org/chromium/chrome/browser/customtabs/CustomTabActivity.smali
++++ b/smali/org/chromium/chrome/browser/customtabs/CustomTabActivity.smali
+@@ -1542,6 +1542,12 @@
+     move-result v1
+ 
+     .line 21
++    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v3, 0x21
++
++    if-lt v2, v3, :uv_cta_td_old
++
+     new-instance v2, Landroid/app/ActivityManager$TaskDescription$Builder;
+ 
+     .line 22
+@@ -1580,6 +1586,7 @@
+     .line 39
+     .line 40
+     .line 41
++    :uv_cta_td_old
+     iget-object v1, p0, Lh31;->U1:Lr31;
+ 
+     .line 42

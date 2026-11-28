@@ -1,0 +1,149 @@
+--- a/smali_classes2/uv/repair/ApiCompat.smali
++++ b/smali_classes2/uv/repair/ApiCompat.smali
+@@ -0,0 +1,102 @@
++.class public final Luv/repair/ApiCompat;
++.super Ljava/lang/Object;
++.source "uv-repair"
++
++
++# Runtime repair for API-33/34 framework calls whose Build.VERSION guards R8
++# removed when the APK was compiled with minSdk 34.
++
++.method public static durationScale()F
++    .locals 2
++
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x21
++
++    if-ge v0, v1, :new
++
++    const/high16 v0, 0x3f800000
++
++    return v0
++
++    :new
++    invoke-static {}, Landroid/animation/ValueAnimator;->getDurationScale()F
++
++    move-result v0
++
++    return v0
++.end method
++
++
++.method public static contrast(Landroid/app/UiModeManager;)F
++    .locals 2
++
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x22
++
++    if-ge v0, v1, :new
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :new
++    invoke-virtual {p0}, Landroid/app/UiModeManager;->getContrast()F
++
++    move-result v0
++
++    return v0
++.end method
++
++
++.method public static strip(Ljava/lang/String;)Ljava/lang/String;
++    .locals 2
++
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x21
++
++    if-ge v0, v1, :new
++
++    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
++
++    move-result-object v0
++
++    return-object v0
++
++    :new
++    invoke-virtual {p0}, Ljava/lang/String;->strip()Ljava/lang/String;
++
++    move-result-object v0
++
++    return-object v0
++.end method
++
++
++.method public static isBlank(Ljava/lang/String;)Z
++    .locals 2
++
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x21
++
++    if-ge v0, v1, :new
++
++    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
++
++    move-result v0
++
++    return v0
++
++    :new
++    invoke-virtual {p0}, Ljava/lang/String;->isBlank()Z
++
++    move-result v0
++
++    return v0
++.end method
+--- a/smali/eqe.smali
++++ b/smali/eqe.smali
+@@ -701,7 +701,7 @@
+     .line 166
+     .line 167
+     .line 168
+-    invoke-static {}, Landroid/animation/ValueAnimator;->getDurationScale()F
++    invoke-static {}, Luv/repair/ApiCompat;->durationScale()F
+ 
+     .line 169
+     .line 170
+--- a/smali/ql0.smali
++++ b/smali/ql0.smali
+@@ -539,7 +539,7 @@
+ 
+     .line 141
+     .line 142
+-    invoke-virtual {v9}, Landroid/app/UiModeManager;->getContrast()F
++    invoke-static {v9}, Luv/repair/ApiCompat;->contrast(Landroid/app/UiModeManager;)F
+ 
+     .line 143
+     .line 144
+--- a/smali/xv4.smali
++++ b/smali/xv4.smali
+@@ -456,7 +456,7 @@
+ 
+     .line 61
+     .line 62
+-    invoke-virtual {v3}, Landroid/app/UiModeManager;->getContrast()F
++    invoke-static {v3}, Luv/repair/ApiCompat;->contrast(Landroid/app/UiModeManager;)F
+ 
+     .line 63
+     .line 64
+--- a/smali_classes2/r3.smali
++++ b/smali_classes2/r3.smali
+@@ -2617,7 +2617,7 @@
+ 
+     .line 80
+     .line 81
+-    invoke-virtual {v1}, Landroid/app/UiModeManager;->getContrast()F
++    invoke-static {v1}, Luv/repair/ApiCompat;->contrast(Landroid/app/UiModeManager;)F
+ 
+     .line 82
+     .line 83

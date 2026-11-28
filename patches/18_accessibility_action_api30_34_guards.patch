@@ -1,0 +1,149 @@
+--- a/smali/w2.smali
++++ b/smali/w2.smali
+@@ -834,7 +834,20 @@
+ 
+     .line 392
+     .line 393
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x1e
++
++    if-lt v0, v1, :uv_aa_no_0
++
+     sget-object v4, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_PRESS_AND_HOLD:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
++
++    goto :uv_aa_ok_0
++
++    :uv_aa_no_0
++    const/4 v4, 0x0
++
++    :uv_aa_ok_0
+ 
+     .line 394
+     .line 395
+@@ -852,7 +865,20 @@
+ 
+     .line 402
+     .line 403
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x1e
++
++    if-lt v0, v1, :uv_aa_no_1
++
+     sget-object v4, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_IME_ENTER:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
++
++    goto :uv_aa_ok_1
++
++    :uv_aa_no_1
++    const/4 v4, 0x0
++
++    :uv_aa_ok_1
+ 
+     .line 404
+     .line 405
+@@ -874,7 +900,20 @@
+ 
+     .line 414
+     .line 415
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x20
++
++    if-lt v0, v1, :uv_aa_no_2
++
+     sget-object v4, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_DRAG_START:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
++
++    goto :uv_aa_ok_2
++
++    :uv_aa_no_2
++    const/4 v4, 0x0
++
++    :uv_aa_ok_2
+ 
+     .line 416
+     .line 417
+@@ -892,7 +931,20 @@
+ 
+     .line 424
+     .line 425
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x20
++
++    if-lt v0, v1, :uv_aa_no_3
++
+     sget-object v4, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_DRAG_DROP:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
++
++    goto :uv_aa_ok_3
++
++    :uv_aa_no_3
++    const/4 v4, 0x0
++
++    :uv_aa_ok_3
+ 
+     .line 426
+     .line 427
+@@ -910,7 +962,20 @@
+ 
+     .line 434
+     .line 435
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x20
++
++    if-lt v0, v1, :uv_aa_no_4
++
+     sget-object v4, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_DRAG_CANCEL:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
++
++    goto :uv_aa_ok_4
++
++    :uv_aa_no_4
++    const/4 v4, 0x0
++
++    :uv_aa_ok_4
+ 
+     .line 436
+     .line 437
+@@ -928,7 +993,20 @@
+ 
+     .line 444
+     .line 445
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x21
++
++    if-lt v0, v1, :uv_aa_no_5
++
+     sget-object v4, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_SHOW_TEXT_SUGGESTIONS:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
++
++    goto :uv_aa_ok_5
++
++    :uv_aa_no_5
++    const/4 v4, 0x0
++
++    :uv_aa_ok_5
+ 
+     .line 446
+     .line 447
+@@ -946,7 +1024,20 @@
+ 
+     .line 454
+     .line 455
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x22
++
++    if-lt v0, v1, :uv_aa_no_6
++
+     sget-object v4, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_SCROLL_IN_DIRECTION:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
++
++    goto :uv_aa_ok_6
++
++    :uv_aa_no_6
++    const/4 v4, 0x0
++
++    :uv_aa_ok_6
+ 
+     .line 456
+     .line 457

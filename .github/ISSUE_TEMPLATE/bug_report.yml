@@ -1,0 +1,133 @@
+name: Bug report
+description: Report a reproducible problem with installation, launch or a specific flow
+title: "[bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. This project is a binary compatibility port, so the
+        single most useful thing in a report is the logcat line that shows where
+        it failed.
+
+        **Do not report security vulnerabilities here.** Use the private channel
+        described in SECURITY.md.
+
+  - type: input
+    id: apk-sha256
+    attributes:
+      label: APK SHA-256
+      description: Output of `sha256sum repaired_browser.apk`. Reports without a hash cannot be matched to a build.
+      placeholder: "1ff7e61ca93551bb4b1c6853d12974234716cba1dd2189a2412c8ed85d4f7781"
+    validations:
+      required: true
+
+  - type: input
+    id: android-version
+    attributes:
+      label: Android version and API level
+      description: "From `adb shell getprop ro.build.version.release` and `ro.build.version.sdk`."
+      placeholder: "12 / 31"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device model
+      placeholder: "Samsung Galaxy Tab A7 (SM-T500), or AVD name"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: arch
+    attributes:
+      label: CPU architecture
+      options:
+        - arm64-v8a (physical device)
+        - arm64-v8a (emulator with translation)
+        - x86_64 (emulator)
+        - other / unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: config
+    attributes:
+      label: Was the config package installed?
+      options:
+        - "No"
+        - "Yes, the matching repaired_config.apk"
+        - "Yes, a different config package"
+    validations:
+      required: true
+
+  - type: input
+    id: browser-version
+    attributes:
+      label: Browser version
+      description: Shown in Settings → About, or from `aapt2 dump badging`.
+      placeholder: "158.0.8127.92.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-status
+    attributes:
+      label: Installation status
+      options:
+        - Installed and launches
+        - Installed but closes immediately
+        - Installation fails
+        - Not installed
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Install the APK on ...
+        2. Launch the app
+        3. Open ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: |
+        Paste the first `E AndroidRuntime` block, or `adb logcat -d` output around
+        the failure. Remove device identifiers, account names, URLs you consider
+        private, and anything else personal.
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: This is not a security vulnerability (those go through SECURITY.md).
+          required: true
+        - label: I have removed personal data from the logs above.
+          required: true
+        - label: I checked docs/known-limitations.md and this is not already documented there as a known limitation.
+          required: true

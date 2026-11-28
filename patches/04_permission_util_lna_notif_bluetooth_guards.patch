@@ -1,0 +1,189 @@
+--- a/smali_classes2/org/chromium/components/permissions/PermissionUtil.smali
++++ b/smali_classes2/org/chromium/components/permissions/PermissionUtil.smali
+@@ -695,6 +695,15 @@
+     .line 85
+     .line 86
+     :cond_3
++    sget p0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v0, 0x25
++
++    if-ge p0, v0, :cond_lna_ok
++
++    return-object v5
++
++    :cond_lna_ok
+     sget-object p0, Lorg/chromium/components/permissions/PermissionUtil;->g:[Ljava/lang/String;
+ 
+     .line 87
+@@ -883,6 +892,17 @@
+ 
+     .line 172
+     :cond_b
++    sget p0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v0, 0x21
++
++    if-ge p0, v0, :cond_notif_ok
++
++    sget-object p0, Lorg/chromium/components/permissions/PermissionUtil;->i:[Ljava/lang/String;
++
++    return-object p0
++
++    :cond_notif_ok
+     sget-object p0, Lorg/chromium/components/permissions/PermissionUtil;->e:[Ljava/lang/String;
+ 
+     .line 173
+@@ -1004,12 +1024,27 @@
+ .end method
+ 
+ .method public static needsLocationPermissionForBluetooth(Lorg/chromium/ui/base/WindowAndroid;)Z
+-    .locals 0
+-
+-    .line 1
++    .locals 2
++
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x1f
++
++    if-ge v0, v1, :cond_bt_loc_ok
++
++    const-string v0, "android.permission.ACCESS_FINE_LOCATION"
++
++    invoke-virtual {p0, v0}, Lorg/chromium/ui/base/WindowAndroid;->hasPermission(Ljava/lang/String;)Z
++
++    move-result v0
++
++    xor-int/lit8 v0, v0, 0x1
++
++    return v0
++
++    :cond_bt_loc_ok
+     const/4 p0, 0x0
+ 
+-    .line 2
+     return p0
+ .end method
+ 
+@@ -1024,9 +1059,19 @@
+ .end method
+ 
+ .method public static needsNearbyDevicesPermissionForBluetooth(Lorg/chromium/ui/base/WindowAndroid;)Z
+-    .locals 1
+-
+-    .line 1
++    .locals 2
++
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x1f
++
++    if-ge v0, v1, :cond_near_ok
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :cond_near_ok
+     const-string v0, "android.permission.BLUETOOTH_SCAN"
+ 
+     .line 2
+--- a/smali_classes2/org/chromium/device/bluetooth/ChromeBluetoothAdapter.smali
++++ b/smali_classes2/org/chromium/device/bluetooth/ChromeBluetoothAdapter.smali
+@@ -269,8 +269,32 @@
+     .line 10
+     iget-object p0, p0, Lorg/chromium/device/bluetooth/wrapper/BluetoothAdapterWrapper;->b:Landroid/content/Context;
+ 
+-    .line 11
+-    .line 12
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x1f
++
++    if-ge v0, v1, :cond_bt_os_31
++
++    const-string v0, "android.permission.ACCESS_FINE_LOCATION"
++
++    invoke-virtual {p0, v0}, Landroid/content/Context;->checkCallingOrSelfPermission(Ljava/lang/String;)I
++
++    move-result p0
++
++    if-nez p0, :cond_bt_no
++
++    const/4 v1, 0x2
++
++    return v1
++
++    :cond_bt_no
++    const/4 v1, 0x1
++
++    return v1
++
++    :cond_bt_os_31
++    const/4 v1, 0x1
++
+     const-string v0, "android.permission.BLUETOOTH_SCAN"
+ 
+     .line 13
+@@ -800,8 +824,12 @@
+     .line 13
+     if-eqz v1, :cond_4
+ 
+-    .line 14
+-    .line 15
++    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v3, 0x1f
++
++    if-lt v1, v3, :cond_paired_ok
++
+     const-string v1, "android.permission.BLUETOOTH_CONNECT"
+ 
+     .line 16
+@@ -816,8 +844,7 @@
+     .line 21
+     if-nez v1, :cond_4
+ 
+-    .line 22
+-    .line 23
++    :cond_paired_ok
+     iget-object v0, v0, Lorg/chromium/device/bluetooth/wrapper/BluetoothAdapterWrapper;->a:Landroid/bluetooth/BluetoothAdapter;
+ 
+     .line 24
+@@ -1227,8 +1254,23 @@
+     .line 10
+     iget-object v0, v0, Lorg/chromium/device/bluetooth/wrapper/BluetoothAdapterWrapper;->b:Landroid/content/Context;
+ 
+-    .line 11
+-    .line 12
++    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v3, 0x1f
++
++    if-ge v2, v3, :cond_bt_scan_31
++
++    const-string v2, "android.permission.ACCESS_FINE_LOCATION"
++
++    invoke-virtual {v0, v2}, Landroid/content/Context;->checkCallingOrSelfPermission(Ljava/lang/String;)I
++
++    move-result v0
++
++    if-nez v0, :cond_1
++
++    goto :goto_scan_ok
++
++    :cond_bt_scan_31
+     const-string v2, "android.permission.BLUETOOTH_SCAN"
+ 
+     .line 13
+@@ -1259,8 +1301,7 @@
+     .line 26
+     if-nez v0, :cond_1
+ 
+-    .line 27
+-    .line 28
++    :goto_scan_ok
+     iget-object p0, p0, Lorg/chromium/device/bluetooth/ChromeBluetoothAdapter;->c:Lfh2;
+ 
+     .line 29

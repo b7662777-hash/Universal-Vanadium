@@ -1,0 +1,178 @@
+--- a/smali/eqe.smali
++++ b/smali/eqe.smali
+@@ -701,7 +701,7 @@
+     .line 166
+     .line 167
+     .line 168
+-    invoke-static {}, Landroid/animation/ValueAnimator;->getDurationScale()F
++    invoke-static {}, Luv/repair/ApiCompat;->durationScale()F
+ 
+     .line 169
+     .line 170
+@@ -739,40 +739,8 @@
+     .line 186
+     .line 187
+     :cond_3
+-    iget-object p1, v1, Lny;->a:Ljava/lang/Object;
+-
+-    .line 188
+-    .line 189
+-    check-cast p1, Lmy;
+-
+-    .line 190
+-    .line 191
+-    if-nez p1, :cond_4
+-
+-    .line 192
+-    .line 193
+-    new-instance p1, Lmy;
+-
+-    .line 194
+-    .line 195
+-    invoke-direct {p1}, Ljava/lang/Object;-><init>()V
+-
+-    .line 196
+-    .line 197
+-    .line 198
+-    iput-object v1, p1, Lmy;->a:Lny;
+-
+-    .line 199
+-    .line 200
+-    iput-object p1, v1, Lny;->a:Ljava/lang/Object;
+-
+-    .line 201
+-    .line 202
+-    invoke-static {p1}, Landroid/animation/ValueAnimator;->registerDurationScaleChangeListener(Landroid/animation/ValueAnimator$DurationScaleChangeListener;)Z
+-
+-    .line 203
+-    .line 204
+-    .line 205
++    invoke-static {v1}, Luv/repair/DurationScaleCompat;->register(Lny;)V
++
+     :cond_4
+     invoke-virtual {v0, p0}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
+ 
+--- a/smali/jy.smali
++++ b/smali/jy.smali
+@@ -923,29 +923,8 @@
+     .line 425
+     .line 426
+     iget-object v1, v0, Lqy;->h:Lny;
+-
+-    .line 427
+-    .line 428
+-    iget-object v2, v1, Lny;->a:Ljava/lang/Object;
+-
+-    .line 429
+-    .line 430
+-    check-cast v2, Lmy;
+-
+-    .line 431
+-    .line 432
+-    invoke-static {v2}, Landroid/animation/ValueAnimator;->unregisterDurationScaleChangeListener(Landroid/animation/ValueAnimator$DurationScaleChangeListener;)Z
+-
+-    .line 433
+-    .line 434
+-    .line 435
+-    const/4 v13, 0x0
+-
+-    .line 436
+-    iput-object v13, v1, Lny;->a:Ljava/lang/Object;
+-
+-    .line 437
+-    .line 438
++    invoke-static {v1}, Luv/repair/DurationScaleCompat;->unregister(Lny;)V
++
+     :cond_11
+     const/4 v9, 0x0
+ 
+--- a/smali_classes2/uv/repair/DurationScaleCompat.smali
++++ b/smali_classes2/uv/repair/DurationScaleCompat.smali
+@@ -0,0 +1,35 @@
++.class public final Luv/repair/DurationScaleCompat;
++.super Ljava/lang/Object;
++.source "uv-repair"
++
++
++.method public static register(Lny;)V
++    .locals 2
++
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x21
++
++    if-lt v0, v1, :skip
++
++    invoke-static {p0}, Luv/repair/DurationScaleV33;->register(Lny;)V
++
++    :skip
++    return-void
++.end method
++
++
++.method public static unregister(Lny;)V
++    .locals 2
++
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x21
++
++    if-lt v0, v1, :skip
++
++    invoke-static {p0}, Luv/repair/DurationScaleV33;->unregister(Lny;)V
++
++    :skip
++    return-void
++.end method
+--- a/smali_classes2/uv/repair/DurationScaleV33.smali
++++ b/smali_classes2/uv/repair/DurationScaleV33.smali
+@@ -0,0 +1,49 @@
++.class public final Luv/repair/DurationScaleV33;
++.super Ljava/lang/Object;
++.source "uv-repair"
++
++
++.method public static register(Lny;)V
++    .locals 1
++
++    if-eqz p0, :skip
++
++    iget-object v0, p0, Lny;->a:Ljava/lang/Object;
++
++    if-nez v0, :skip
++
++    new-instance v0, Lmy;
++
++    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p0, v0, Lmy;->a:Lny;
++
++    iput-object v0, p0, Lny;->a:Ljava/lang/Object;
++
++    invoke-static {v0}, Landroid/animation/ValueAnimator;->registerDurationScaleChangeListener(Landroid/animation/ValueAnimator$DurationScaleChangeListener;)Z
++
++    :skip
++    return-void
++.end method
++
++
++.method public static unregister(Lny;)V
++    .locals 1
++
++    if-eqz p0, :skip
++
++    iget-object v0, p0, Lny;->a:Ljava/lang/Object;
++
++    if-eqz v0, :skip
++
++    check-cast v0, Landroid/animation/ValueAnimator$DurationScaleChangeListener;
++
++    invoke-static {v0}, Landroid/animation/ValueAnimator;->unregisterDurationScaleChangeListener(Landroid/animation/ValueAnimator$DurationScaleChangeListener;)Z
++
++    const/4 v0, 0x0
++
++    iput-object v0, p0, Lny;->a:Ljava/lang/Object;
++
++    :skip
++    return-void
++.end method

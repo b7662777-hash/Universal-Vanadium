@@ -1,0 +1,178 @@
+--- a/smali_classes2/o3.smali
++++ b/smali_classes2/o3.smali
+@@ -3,11 +3,12 @@
+ .source "chromium-VanadiumBrowser.apk-stable-812709204"
+ 
+ # interfaces
+-.implements Landroid/app/UiModeManager$ContrastChangeListener;
+ 
+ 
+ # instance fields
+ .field public synthetic a:Lr3;
++
++.field public b:Ljava/lang/Object;
+ 
+ 
+ # virtual methods
+--- a/smali_classes2/r3.smali
++++ b/smali_classes2/r3.smali
+@@ -645,7 +645,7 @@
+ 
+     .line 221
+     .line 222
+-    invoke-virtual {v1, v0, v2}, Landroid/app/UiModeManager;->addContrastChangeListener(Ljava/util/concurrent/Executor;Landroid/app/UiModeManager$ContrastChangeListener;)V
++    invoke-static {v1, v0, v2}, Luv/repair/ContrastChangeCompat;->register(Landroid/app/UiModeManager;Ljava/util/concurrent/Executor;Lo3;)V
+ 
+     .line 223
+     .line 224
+@@ -2617,7 +2617,7 @@
+ 
+     .line 80
+     .line 81
+-    invoke-virtual {v1}, Landroid/app/UiModeManager;->getContrast()F
++    invoke-static {v1}, Luv/repair/ApiCompat;->contrast(Landroid/app/UiModeManager;)F
+ 
+     .line 82
+     .line 83
+--- a/smali_classes2/ba0.smali
++++ b/smali_classes2/ba0.smali
+@@ -173,7 +173,7 @@
+ 
+     .line 81
+     .line 82
+-    invoke-virtual {p2, v0}, Landroid/app/UiModeManager;->removeContrastChangeListener(Landroid/app/UiModeManager$ContrastChangeListener;)V
++    invoke-static {p2, v0}, Luv/repair/ContrastChangeCompat;->unregister(Landroid/app/UiModeManager;Lo3;)V
+ 
+     .line 83
+     .line 84
+--- a/smali_classes2/uv/repair/ContrastChangeCompat.smali
++++ b/smali_classes2/uv/repair/ContrastChangeCompat.smali
+@@ -0,0 +1,35 @@
++.class public final Luv/repair/ContrastChangeCompat;
++.super Ljava/lang/Object;
++.source "uv-repair"
++
++
++.method public static register(Landroid/app/UiModeManager;Ljava/util/concurrent/Executor;Lo3;)V
++    .locals 2
++
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x22
++
++    if-lt v0, v1, :skip
++
++    invoke-static {p0, p1, p2}, Luv/repair/ContrastChangeV34;->register(Landroid/app/UiModeManager;Ljava/util/concurrent/Executor;Lo3;)V
++
++    :skip
++    return-void
++.end method
++
++
++.method public static unregister(Landroid/app/UiModeManager;Lo3;)V
++    .locals 2
++
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x22
++
++    if-lt v0, v1, :skip
++
++    invoke-static {p0, p1}, Luv/repair/ContrastChangeV34;->unregister(Landroid/app/UiModeManager;Lo3;)V
++
++    :skip
++    return-void
++.end method
+--- a/smali_classes2/uv/repair/ContrastChangeV34.smali
++++ b/smali_classes2/uv/repair/ContrastChangeV34.smali
+@@ -0,0 +1,56 @@
++.class public final Luv/repair/ContrastChangeV34;
++.super Ljava/lang/Object;
++.source "uv-repair"
++
++
++.method public static register(Landroid/app/UiModeManager;Ljava/util/concurrent/Executor;Lo3;)V
++    .locals 1
++
++    if-eqz p0, :skip
++
++    if-eqz p1, :skip
++
++    if-eqz p2, :skip
++
++    iget-object v0, p2, Lo3;->b:Ljava/lang/Object;
++
++    if-nez v0, :have
++
++    new-instance v0, Luv/repair/ContrastListenerProxy;
++
++    invoke-direct {v0, p2}, Luv/repair/ContrastListenerProxy;-><init>(Lo3;)V
++
++    iput-object v0, p2, Lo3;->b:Ljava/lang/Object;
++
++    :have
++    check-cast v0, Landroid/app/UiModeManager$ContrastChangeListener;
++
++    invoke-virtual {p0, p1, v0}, Landroid/app/UiModeManager;->addContrastChangeListener(Ljava/util/concurrent/Executor;Landroid/app/UiModeManager$ContrastChangeListener;)V
++
++    :skip
++    return-void
++.end method
++
++
++.method public static unregister(Landroid/app/UiModeManager;Lo3;)V
++    .locals 1
++
++    if-eqz p0, :skip
++
++    if-eqz p1, :skip
++
++    iget-object v0, p1, Lo3;->b:Ljava/lang/Object;
++
++    if-eqz v0, :skip
++
++    check-cast v0, Landroid/app/UiModeManager$ContrastChangeListener;
++
++    invoke-virtual {p0, v0}, Landroid/app/UiModeManager;->removeContrastChangeListener(Landroid/app/UiModeManager$ContrastChangeListener;)V
++
++    const/4 v0, 0x0
++
++    iput-object v0, p1, Lo3;->b:Ljava/lang/Object;
++
++    :skip
++    return-void
++.end method
+--- a/smali_classes2/uv/repair/ContrastListenerProxy.smali
++++ b/smali_classes2/uv/repair/ContrastListenerProxy.smali
+@@ -0,0 +1,31 @@
++.class public final Luv/repair/ContrastListenerProxy;
++.super Ljava/lang/Object;
++.source "uv-repair"
++
++# interfaces
++.implements Landroid/app/UiModeManager$ContrastChangeListener;
++
++
++.field public final a:Lo3;
++
++
++.method public constructor <init>(Lo3;)V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Luv/repair/ContrastListenerProxy;->a:Lo3;
++
++    return-void
++.end method
++
++
++.method public final onContrastChanged(F)V
++    .locals 1
++
++    iget-object v0, p0, Luv/repair/ContrastListenerProxy;->a:Lo3;
++
++    invoke-virtual {v0, p1}, Lo3;->onContrastChanged(F)V
++
++    return-void
++.end method

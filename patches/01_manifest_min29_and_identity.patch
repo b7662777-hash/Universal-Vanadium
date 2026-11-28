@@ -1,0 +1,154 @@
+--- a/apktool.yml
++++ b/apktool.yml
+@@ -4,7 +4,7 @@
+   ids:
+   - 1
+ sdkInfo:
+-  minSdkVersion: 34
++  minSdkVersion: 29
+   targetSdkVersion: 36
+ versionInfo:
+   versionCode: 812709204
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<manifest n0:versionCode="812709204" n0:versionName="158.0.8127.92.0" n0:compileSdkVersion="37" n0:compileSdkVersionCodename="17" package="app.vanadium.browser" platformBuildVersionCode="37" platformBuildVersionName="17"
++<manifest n0:versionCode="812709204" n0:versionName="158.0.8127.92.0" n0:compileSdkVersion="37" n0:compileSdkVersionCodename="17" package="app.vanadium.universal" platformBuildVersionCode="37" platformBuildVersionName="17"
+   xmlns:n0="http://schemas.android.com/apk/res/android">
+     <original-package n0:name="org.chromium.chrome" />
+     <uses-feature n0:glEsVersion="0x30000" />
+@@ -52,14 +52,14 @@
+     <uses-permission n0:name="android.permission.ACCESS_HID" />
+     <uses-permission n0:name="android.permission.USE_LOOPBACK_INTERFACE" />
+     <uses-permission n0:name="android.permission.ACCESS_LOCAL_NETWORK" />
+-    <permission n0:name="app.vanadium.browser.permission.CHILD_SERVICE" n0:protectionLevel="signature" />
+-    <permission n0:name="app.vanadium.browser.permission.READ_WRITE_BOOKMARK_FOLDERS" n0:protectionLevel="signatureOrSystem" />
+-    <permission n0:name="app.vanadium.browser.TOS_ACKED" n0:protectionLevel="signatureOrSystem" />
+-    <permission n0:name="app.vanadium.browser.permission.C2D_MESSAGE" n0:protectionLevel="signature" />
+-    <permission n0:label="Debug web pages" n0:name="app.vanadium.browser.permission.DEBUG" n0:protectionLevel="signature" />
+-    <uses-permission n0:name="app.vanadium.browser.permission.C2D_MESSAGE" />
+-    <uses-permission n0:name="app.vanadium.browser.permission.READ_WRITE_BOOKMARK_FOLDERS" />
+-    <uses-permission n0:name="app.vanadium.browser.TOS_ACKED" />
++    <permission n0:name="app.vanadium.universal.permission.CHILD_SERVICE" n0:protectionLevel="signature" />
++    <permission n0:name="app.vanadium.universal.permission.READ_WRITE_BOOKMARK_FOLDERS" n0:protectionLevel="signatureOrSystem" />
++    <permission n0:name="app.vanadium.universal.TOS_ACKED" n0:protectionLevel="signatureOrSystem" />
++    <permission n0:name="app.vanadium.universal.permission.C2D_MESSAGE" n0:protectionLevel="signature" />
++    <permission n0:label="Debug web pages" n0:name="app.vanadium.universal.permission.DEBUG" n0:protectionLevel="signature" />
++    <uses-permission n0:name="app.vanadium.universal.permission.C2D_MESSAGE" />
++    <uses-permission n0:name="app.vanadium.universal.permission.READ_WRITE_BOOKMARK_FOLDERS" />
++    <uses-permission n0:name="app.vanadium.universal.TOS_ACKED" />
+     <uses-permission n0:name="com.chrome.permission.DEVICE_EXTRAS" />
+     <uses-permission n0:name="com.google.android.c2dm.permission.RECEIVE" />
+     <uses-permission n0:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
+@@ -71,7 +71,7 @@
+     <uses-feature n0:name="android.hardware.microphone" n0:required="false" />
+     <uses-feature n0:name="android.hardware.touchscreen" n0:required="false" />
+     <queries>
+-        <package n0:name="app.vanadium.config" />
++        <package n0:name="app.vanadium.universal.config" />
+         <package n0:name="com.google.android.aicore" />
+         <package n0:name="com.google.android.gms.policy_cast_dynamite" />
+         <intent>
+@@ -376,7 +376,7 @@
+                 <category n0:name="com.google.intent.category.CARDBOARD" />
+             </intent-filter>
+         </activity-alias>
+-        <activity n0:theme="@style/APKTOOL_RENAMED_0x7f150487" n0:name="org.chromium.chrome.browser.ChromeTabbedActivity2" n0:exported="false" n0:taskAffinity="app.vanadium.browser.ChromeTabbedActivity2" n0:launchMode="singleTask" n0:configChanges="mcc|mnc|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|density|colorMode|fontWeightAdjustment|fontScale" n0:windowSoftInputMode="adjustResize" n0:hardwareAccelerated="false" n0:resizeableActivity="true" n0:supportsPictureInPicture="true">
++        <activity n0:theme="@style/APKTOOL_RENAMED_0x7f150487" n0:name="org.chromium.chrome.browser.ChromeTabbedActivity2" n0:exported="false" n0:taskAffinity="app.vanadium.universal.ChromeTabbedActivity2" n0:launchMode="singleTask" n0:configChanges="mcc|mnc|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|density|colorMode|fontWeightAdjustment|fontScale" n0:windowSoftInputMode="adjustResize" n0:hardwareAccelerated="false" n0:resizeableActivity="true" n0:supportsPictureInPicture="true">
+             <intent-filter>
+                 <action n0:name="org.chromium.chrome.browser.dummy.action" />
+                 <category n0:name="com.google.intent.category.DAYDREAM" />
+@@ -606,47 +606,47 @@
+         <service n0:name="org.chromium.chrome.browser.app.usb.UsbNotificationService" n0:exported="false" />
+         <meta-data n0:name="org.chromium.content.browser.SMART_CLIP_PROVIDER" n0:value="org.chromium.content_public.browser.SmartClipProvider" />
+         <property n0:name="android.adservices.AD_SERVICES_CONFIG" n0:resource="@xml/APKTOOL_RENAMED_0x7f180003" />
+-        <service n0:name="org.chromium.content.app.SandboxedProcessService0" n0:permission="app.vanadium.browser.permission.CHILD_SERVICE" n0:exported="false" n0:process=":sandboxed_process0" n0:isolatedProcess="true" n0:useAppZygote="true" />
+-        <service n0:name="org.chromium.content.app.SandboxedProcessService1" n0:permission="app.vanadium.browser.permission.CHILD_SERVICE" n0:exported="false" n0:process=":sandboxed_process1" n0:isolatedProcess="true" />
+-        <service n0:name="org.chromium.content.app.NativeOnlySandboxedProcessService0" n0:permission="app.vanadium.browser.permission.CHILD_SERVICE" n0:exported="false" n0:process=":sandboxed_process0" n0:isolatedProcess="true" n0:useAppZygote="true" n0:nativeService="true">
++        <service n0:name="org.chromium.content.app.SandboxedProcessService0" n0:permission="app.vanadium.universal.permission.CHILD_SERVICE" n0:exported="false" n0:process=":sandboxed_process0" n0:isolatedProcess="true" n0:useAppZygote="true" />
++        <service n0:name="org.chromium.content.app.SandboxedProcessService1" n0:permission="app.vanadium.universal.permission.CHILD_SERVICE" n0:exported="false" n0:process=":sandboxed_process1" n0:isolatedProcess="true" />
++        <service n0:name="org.chromium.content.app.NativeOnlySandboxedProcessService0" n0:permission="app.vanadium.universal.permission.CHILD_SERVICE" n0:exported="false" n0:process=":sandboxed_process0" n0:isolatedProcess="true" n0:useAppZygote="true" n0:nativeService="true">
+             <property n0:name="android.app.PROPERTY_NATIVE_SERVICE_LIBRARY_NAME" n0:value="libchrome.so" />
+             <property n0:name="android.app.PROPERTY_NATIVE_SERVICE_FUNCTION_NAME" n0:value="NativeChildProcessService_onCreate" />
+         </service>
+-        <service n0:name="org.chromium.content.app.NativeOnlySandboxedProcessService1" n0:permission="app.vanadium.browser.permission.CHILD_SERVICE" n0:exported="false" n0:process=":sandboxed_process1" n0:isolatedProcess="true" n0:nativeService="true">
++        <service n0:name="org.chromium.content.app.NativeOnlySandboxedProcessService1" n0:permission="app.vanadium.universal.permission.CHILD_SERVICE" n0:exported="false" n0:process=":sandboxed_process1" n0:isolatedProcess="true" n0:nativeService="true">
+             <property n0:name="android.app.PROPERTY_NATIVE_SERVICE_LIBRARY_NAME" n0:value="libchrome.so" />
+             <property n0:name="android.app.PROPERTY_NATIVE_SERVICE_FUNCTION_NAME" n0:value="NativeChildProcessService_onCreate" />
+         </service>
+         <meta-data n0:name="org.chromium.content.browser.NUM_PRIVILEGED_SERVICES" n0:value="10" />
+-        <service n0:name="org.chromium.content.app.PrivilegedProcessService0" n0:permission="app.vanadium.browser.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process0" n0:isolatedProcess="false" />
+-        <service n0:name="org.chromium.content.app.PrivilegedProcessService1" n0:permission="app.vanadium.browser.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process1" n0:isolatedProcess="false" />
+-        <service n0:name="org.chromium.content.app.PrivilegedProcessService2" n0:permission="app.vanadium.browser.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process2" n0:isolatedProcess="false" />
+-        <service n0:name="org.chromium.content.app.PrivilegedProcessService3" n0:permission="app.vanadium.browser.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process3" n0:isolatedProcess="false" />
+-        <service n0:name="org.chromium.content.app.PrivilegedProcessService4" n0:permission="app.vanadium.browser.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process4" n0:isolatedProcess="false" />
+-        <service n0:name="org.chromium.content.app.PrivilegedProcessService5" n0:permission="app.vanadium.browser.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process5" n0:isolatedProcess="false" />
+-        <service n0:name="org.chromium.content.app.PrivilegedProcessService6" n0:permission="app.vanadium.browser.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process6" n0:isolatedProcess="false" />
+-        <service n0:name="org.chromium.content.app.PrivilegedProcessService7" n0:permission="app.vanadium.browser.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process7" n0:isolatedProcess="false" />
+-        <service n0:name="org.chromium.content.app.PrivilegedProcessService8" n0:permission="app.vanadium.browser.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process8" n0:isolatedProcess="false" />
+-        <service n0:name="org.chromium.content.app.PrivilegedProcessService9" n0:permission="app.vanadium.browser.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process9" n0:isolatedProcess="false" />
++        <service n0:name="org.chromium.content.app.PrivilegedProcessService0" n0:permission="app.vanadium.universal.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process0" n0:isolatedProcess="false" />
++        <service n0:name="org.chromium.content.app.PrivilegedProcessService1" n0:permission="app.vanadium.universal.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process1" n0:isolatedProcess="false" />
++        <service n0:name="org.chromium.content.app.PrivilegedProcessService2" n0:permission="app.vanadium.universal.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process2" n0:isolatedProcess="false" />
++        <service n0:name="org.chromium.content.app.PrivilegedProcessService3" n0:permission="app.vanadium.universal.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process3" n0:isolatedProcess="false" />
++        <service n0:name="org.chromium.content.app.PrivilegedProcessService4" n0:permission="app.vanadium.universal.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process4" n0:isolatedProcess="false" />
++        <service n0:name="org.chromium.content.app.PrivilegedProcessService5" n0:permission="app.vanadium.universal.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process5" n0:isolatedProcess="false" />
++        <service n0:name="org.chromium.content.app.PrivilegedProcessService6" n0:permission="app.vanadium.universal.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process6" n0:isolatedProcess="false" />
++        <service n0:name="org.chromium.content.app.PrivilegedProcessService7" n0:permission="app.vanadium.universal.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process7" n0:isolatedProcess="false" />
++        <service n0:name="org.chromium.content.app.PrivilegedProcessService8" n0:permission="app.vanadium.universal.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process8" n0:isolatedProcess="false" />
++        <service n0:name="org.chromium.content.app.PrivilegedProcessService9" n0:permission="app.vanadium.universal.permission.CHILD_SERVICE" n0:exported="false" n0:process=":privileged_process9" n0:isolatedProcess="false" />
+         <meta-data n0:name="android.allow_multiple_resumed_activities" n0:value="true" />
+         <meta-data n0:name="com.samsung.android.sdk.multiwindow.enable" n0:value="true" />
+         <meta-data n0:name="com.samsung.android.sdk.multiwindow.penwindow.enable" n0:value="true" />
+         <meta-data n0:name="android.content.APP_RESTRICTIONS" n0:resource="@xml/APKTOOL_RENAMED_0x7f180008" />
+         <meta-data n0:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME" n0:value="org.chromium.components.media_router.caf.CastOptionsProvider" />
+-        <provider n0:name="org.chromium.chrome.browser.util.ChromeFileProvider" n0:exported="false" n0:authorities="app.vanadium.browser.FileProvider" n0:grantUriPermissions="true">
++        <provider n0:name="org.chromium.chrome.browser.util.ChromeFileProvider" n0:exported="false" n0:authorities="app.vanadium.universal.FileProvider" n0:grantUriPermissions="true">
+             <meta-data n0:name="android.support.FILE_PROVIDER_PATHS" n0:resource="@xml/APKTOOL_RENAMED_0x7f18001c" />
+         </provider>
+-        <provider n0:name="org.chromium.chrome.browser.download.DownloadFileProvider" n0:exported="false" n0:authorities="app.vanadium.browser.DownloadFileProvider" n0:grantUriPermissions="true">
++        <provider n0:name="org.chromium.chrome.browser.download.DownloadFileProvider" n0:exported="false" n0:authorities="app.vanadium.universal.DownloadFileProvider" n0:grantUriPermissions="true">
+             <meta-data n0:name="android.support.FILE_PROVIDER_PATHS" n0:resource="@xml/APKTOOL_RENAMED_0x7f18001c" />
+         </provider>
+-        <provider n0:name="org.chromium.ui.dragdrop.DropDataContentProvider" n0:exported="false" n0:authorities="app.vanadium.browser.DropDataProvider" n0:grantUriPermissions="true" />
+-        <provider n0:name="org.chromium.ui.base.ClipboardTextDataProvider" n0:exported="false" n0:authorities="app.vanadium.browser.ClipboardTextDataProvider" n0:grantUriPermissions="true" />
+-        <provider n0:name="org.chromium.chrome.browser.pdf.PdfContentProvider" n0:exported="false" n0:authorities="app.vanadium.browser.PdfContentProvider" n0:grantUriPermissions="true" />
+-        <provider n0:name="org.chromium.chrome.browser.provider.ChromeBrowserProvider" n0:exported="true" n0:authorities="app.vanadium.browser.ChromeBrowserProvider;app.vanadium.browser.browser;app.vanadium.browser">
++        <provider n0:name="org.chromium.ui.dragdrop.DropDataContentProvider" n0:exported="false" n0:authorities="app.vanadium.universal.DropDataProvider" n0:grantUriPermissions="true" />
++        <provider n0:name="org.chromium.ui.base.ClipboardTextDataProvider" n0:exported="false" n0:authorities="app.vanadium.universal.ClipboardTextDataProvider" n0:grantUriPermissions="true" />
++        <provider n0:name="org.chromium.chrome.browser.pdf.PdfContentProvider" n0:exported="false" n0:authorities="app.vanadium.universal.PdfContentProvider" n0:grantUriPermissions="true" />
++        <provider n0:name="org.chromium.chrome.browser.provider.ChromeBrowserProvider" n0:exported="true" n0:authorities="app.vanadium.universal.ChromeBrowserProvider;app.vanadium.universal.browser;app.vanadium.universal">
+             <path-permission n0:readPermission="android.permission.GLOBAL_SEARCH" n0:path="/bookmarks/search_suggest_query" />
+         </provider>
+-        <provider n0:name="org.chromium.chrome.browser.provider.PageContentProvider" n0:exported="false" n0:authorities="app.vanadium.browser.PageContentProvider" n0:grantUriPermissions="true" />
+-        <provider n0:name="org.chromium.chrome.browser.screenshotprovider.ScreenshotContentProvider" n0:exported="false" n0:authorities="app.vanadium.browser.ScreenshotContentProvider" n0:grantUriPermissions="true" />
+-        <provider n0:name="org.chromium.chrome.browser.autofill.AutofillThirdPartyModeContentProvider" n0:exported="true" n0:authorities="app.vanadium.browser.AutofillThirdPartyModeContentProvider" />
++        <provider n0:name="org.chromium.chrome.browser.provider.PageContentProvider" n0:exported="false" n0:authorities="app.vanadium.universal.PageContentProvider" n0:grantUriPermissions="true" />
++        <provider n0:name="org.chromium.chrome.browser.screenshotprovider.ScreenshotContentProvider" n0:exported="false" n0:authorities="app.vanadium.universal.ScreenshotContentProvider" n0:grantUriPermissions="true" />
++        <provider n0:name="org.chromium.chrome.browser.autofill.AutofillThirdPartyModeContentProvider" n0:exported="true" n0:authorities="app.vanadium.universal.AutofillThirdPartyModeContentProvider" />
+         <activity n0:theme="@style/APKTOOL_RENAMED_0x7f15047b" n0:name="org.chromium.chrome.browser.media.immersive_playback.ImmersiveVideoPlaybackActivity" n0:exported="false" n0:excludeFromRecents="true" n0:configChanges="orientation|screenLayout|screenSize|smallestScreenSize">
+             <property n0:name="android.window.PROPERTY_XR_ACTIVITY_START_MODE" n0:value="XR_ACTIVITY_START_MODE_FULL_SPACE_MANAGED" />
+         </activity>
+--- a/smali/jpe.smali
++++ b/smali/jpe.smali
+@@ -316,7 +316,7 @@
+     .line 110
+     .line 111
+     .line 112
+-    const-string v0, ") minSdkVersion=34 processName="
++    const-string v0, ") minSdkVersion=29 processName="
+ 
+     .line 113
+     .line 114
+--- a/smali_classes2/org/chromium/content_public/app/ZygotePreload.smali
++++ b/smali_classes2/org/chromium/content_public/app/ZygotePreload.smali
+@@ -65,7 +65,7 @@
+ 
+     .line 16
+     .line 17
+-    const-string v4, "versionCode=812709204 minSdkVersion=34 isBundle="
++    const-string v4, "versionCode=812709204 minSdkVersion=29 isBundle="
+ 
+     .line 18
+     .line 19

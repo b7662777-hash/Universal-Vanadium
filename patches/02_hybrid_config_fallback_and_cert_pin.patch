@@ -1,0 +1,69 @@
+--- a/smali/t63.smali
++++ b/smali/t63.smali
+@@ -36,7 +36,7 @@
+ 
+     .line 11
+     .line 12
+-    const-string v3, "c6adb8b83c6d4c17d292afde56fd488a51d316ff8f2c11c5410223bff8a7dbb3"
++    const-string v3, "8dcbb98fb6d14b576ebfb3c1d29a8c32e49b8dc30ce214fa9b6c1dc86fd388be"
+ 
+     .line 13
+     .line 14
+--- a/smali/jpe.smali
++++ b/smali/jpe.smali
+@@ -390,7 +390,7 @@
+ 
+     .line 151
+     .line 152
+-    const-string v8, "app.vanadium.config"
++    const-string v8, "app.vanadium.universal.config"
+ 
+     .line 153
+     .line 154
+--- a/smali/nrh.smali
++++ b/smali/nrh.smali
+@@ -33,7 +33,7 @@
+ 
+     .line 8
+     .line 9
+-    const-string v2, "app.vanadium.config"
++    const-string v2, "app.vanadium.universal.config"
+ 
+     .line 10
+     .line 11
+@@ -86,7 +86,7 @@
+     .line 34
+     .line 35
+     :cond_0
+-    const-string v2, "app.vanadium.config"
++    const-string v2, "app.vanadium.universal.config"
+ 
+     .line 36
+     .line 37
+@@ -283,7 +283,7 @@
+     .line 128
+     .line 129
+     :cond_4
+-    const-string v7, "app.vanadium.config"
++    const-string v7, "app.vanadium.universal.config"
+ 
+     .line 130
+     .line 131
+@@ -1481,7 +1481,7 @@
+ 
+     .line 692
+     .line 693
+-    const-string v0, "app.vanadium.config"
++    const-string v0, "app.vanadium.universal.config"
+ 
+     .line 694
+     .line 695
+@@ -1519,7 +1519,7 @@
+ 
+     .line 708
+     .line 709
+-    const-string v4, "App app.vanadium.config failed to be attached as dependency of browser or webview process"
++    const-string v4, "App app.vanadium.universal.config failed to be attached as dependency of browser or webview process"
+ 
+     .line 710
+     .line 711
