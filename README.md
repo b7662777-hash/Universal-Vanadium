@@ -75,7 +75,7 @@ The native library is **not** modified: `lib/arm64-v8a/libchrome.so` in the repa
 | Android 9 | 28 | ARM64 | **Unsupported** — the native Chromium library requires API 29 |
 | Android 10 | 29 | ARM64 | Not runtime-tested |
 | Android 11 | 30 | ARM64 | Not runtime-tested |
-| Android 12 | 31 | ARM64 | Emulator-verified on `x86_64`; physical ARM64 test pending |
+| Android 12 | 31 | ARM64 | Emulator-verified on `x86_64`; Tested om a physical ARM64  |
 | Android 13 | 33 | ARM64 | Not runtime-tested |
 | Android 14 | 34 | ARM64 | Emulator-verified on `x86_64` |
 | Android 15+ | 35+ | ARM64 | Not established |
